@@ -1,0 +1,285 @@
+% A lower bound for first fit applied to k copies of a list. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A lower bound for first fit applied to k copies of a list}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.4in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\FF}{\mathrm{FF}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[First fit applied to $k$ copies of a list]{A lower bound for first fit applied to $k$ copies of a list}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{68W25, 68W40, 90C27}
+\keywords{bin packing, first fit, approximation ratio, $k$-times bin packing, worst-case analysis}
+
+\begin{document}
+
+\begin{abstract}
+In $k$-times bin packing every item of a list $D$ has to be packed into $k$ different bins. Baghel, Ravsky and
+Segal-Halevi studied the algorithm that applies first fit to $k$ copies of $D$, one after the other. They gave the
+upper bound $3/2+1/(5k)$ for its asymptotic approximation ratio and conjectured that its absolute approximation ratio
+is $1.375$ for every $k>1$. Ken Wu refuted this conjecture for $k=2$ in December 2026 with a list of eight items, for
+which the ratio is $1.4$. We prove lower bounds that hold for arbitrarily large optimum: $859/600\approx1.4317$ for
+$k=2$, and $4/3+1/(9k)$ for every $k$. In particular, the ratio does not tend to $1$ when $k$ grows. For $k=2$ a
+complete computer search shows that seven is the least number of items for which the ratio can be larger than $1.375$.
+For $k\ge3$ it remains open whether it can be larger than $1.375$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Baghel, Ravsky and Segal-Halevi \cite{BRS} conjectured that a version of first fit, applied to $k>1$ copies of a list of
+items, never needs more than $1.375$ times the least number of bins. This is false. Ken Wu \cite{Wu} published a
+counterexample for $k=2$ on 10 December 2026, at \url{https://kenwu.is-a.dev/lab/first-fit-twice-ratio/}. So the
+refutation is not new here. This note adds larger lower bounds with proofs, for $k=2$ and for every $k$, that also hold when
+the least number of bins is large.
+
+Let $D$ be a finite list of items. The size of an item is a positive number, at most the capacity $S$ of a bin, and
+different items may have the same size. For an integer $k\ge1$ let $D_k$ be the list that consists of $k$ copies of $D$,
+one after the other. In \emph{$k$-times bin packing} \cite{BRS} the items of $D_k$ are packed into bins such that the
+sizes in every bin add up to at most $S$ and no bin contains two copies of the same item. The least possible number of
+bins is $\OPT(D_k)$.
+
+The problem comes from the distribution of electricity in places where the demand is larger than the supply. The items
+are households, their sizes are the demands, and $S$ is the supply. A bin is a set of households that can be connected
+at the same time. If all $b$ bins of a packing of $D_k$ get the same share of the time, then every household is connected
+for the fraction $k/b$ of the time. For three households with demands $2$, $1$, $1$ and the supply $3$ the best fraction is
+$1/2$ for $k=1$, but $2/3$ for $k=2$, since the three pairs of households can be connected in turn.
+
+The algorithm $\FF_k$ \cite[Section 5.1]{BRS} is first fit for the list $D_k$. It goes through the whole list $D$, then
+through the whole list again, and so on, $k$ times. Every item is put into the first bin that has enough room and no
+copy of this item. If there is no such bin, a new bin is opened behind the others. We write $\FF_k(D_k)$ for the number
+of bins. For example, for $D=(10,20,11)$ and $S=31$ the bins of $\FF_2$ are $\{10,20\}$, $\{11,10\}$ and $\{20,11\}$, and
+two bins would not be enough.
+
+For $k=1$ this is the usual first fit algorithm. It never uses more than $1.7\,\OPT(D)$ bins, and the constant $1.7$ is
+best possible \cite{DS}. For all $k$ and $D$ the authors of \cite{BRS} give the bound
+\begin{equation}\label{eq:upper}
+  \FF_k(D_k)\le\Bigl(\frac32+\frac1{5k}\Bigr)\OPT(D_k)+3k .
+\end{equation}
+In the other direction they found a list with eleven items for which $\FF_2$ uses $11$ bins while $8$ are enough. Because
+of this list and of simulations they conjectured that for $k>1$ the absolute approximation ratio, that is, the supremum
+of $\FF_k(D_k)/\OPT(D_k)$ over all lists, is $11/8=1.375$. The conjecture is repeated in \cite[Section 5.1]{BRS26}.
+
+The counterexample of Wu \cite{Wu} is the list $D=(1,3,5,6,4,7,10,9)$ with $S=18$, for which $\FF_2$ uses seven bins while
+five are enough. The ratio is $7/5=1.4$. The same source has a family of lists with growing optimum for which $\FF_2$ has the
+ratio $79/56\approx1.4107$, found by computation. It leaves the case $k\ge3$ open and reports that short searches found
+ratios of at most $4/3$ for $k=3$ and $5/4$ for $k=4$. We prove the following.
+
+\begin{theorem}\label{thm:main}
+\textup{(a)} For every integer $n\ge1$ there is a list $D$ with $\OPT(D_2)=600n$ and $\FF_2(D_2)=859n$.
+
+\textup{(b)} Let $N=3\cdot2^h$ with an integer $h\ge0$. There is a list $D$ such that for every $k\ge1$
+\[
+  \OPT(D_k)=(3N-4)k\qquad\text{and}\qquad\FF_k(D_k)=(4N-6)k+\frac N3 .
+\]
+\end{theorem}
+
+Let $R_k$ be the asymptotic approximation ratio of $\FF_k$, that is, the limit for $m\to\infty$ of the supremum of
+$\FF_k(D_k)/\OPT(D_k)$ over all lists $D$ with $\OPT(D_k)\ge m$. The absolute ratio is at least $R_k$. If we let $n$ and
+$h$ tend to infinity in Theorem~\ref{thm:main}, we get
+\begin{equation}\label{eq:lower}
+  R_2\ge\frac{859}{600}\approx1.4317\qquad\text{and}\qquad R_k\ge\frac43+\frac1{9k}\quad\text{for every }k\ge1 .
+\end{equation}
+For $k=3$ and $k=4$ the second bound is $37/27\approx1.3704$ and $49/36\approx1.3611$. The upper bound from \eqref{eq:upper} is $8/5$ for
+$k=2$ and tends to $3/2$. In the examples that \cite{BRS} works out for all $k$, the ratio tends to $1$ when $k$ grows. By \eqref{eq:lower} the
+worst case does not behave like this.
+
+\section{Two copies}\label{sec:two}
+
+We prove part (a) of the theorem. Let $S=636$, and let $D$ consist of $180n$ items of size $49$, $120n$ of size $107$, $120n$ of
+size $160$, $180n$ of size $268$, $180n$ of size $319$ and $120n$ of size $369$, in this order. We have $49+268+319=636$ and
+$107+160+369=636$. So the items of $D$ fill $300n$ bins completely. If we use this packing twice, we get a packing of $D_2$ into
+$600n$ full bins. Hence $\OPT(D_2)=600n$.
+
+Table~\ref{tab:two} shows what $\FF_2$ does. The idea is this. In the second copy the small items block the bins that contain an
+item $319$, and the items $268$ are a little too large for the bins that contain an item $369$. So they need new bins.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrlcrr}
+\toprule
+size & items & go into & items per bin & bins & room left\\
+\midrule
+$49$ & $180n$ & new bins & $12$ & $15n$ & $48$\\
+$107$ & $120n$ & new bins & $5$ & $24n$ & $101$\\
+$160$ & $120n$ & new bins & $3$ & $40n$ & $156$\\
+$268$ & $180n$ & new bins & $2$ & $90n$ & $100$\\
+$319$ & $180n$ & new bins & $1$ & $180n$ & $317$\\
+$369$ & $120n$ & new bins & $1$ & $120n$ & $267$\\
+\midrule
+$49$ & $48n$ & bins with five items $107$ & $2$ & $24n$ & $3$\\
+$49$ & $120n$ & bins with three items $160$ & $3$ & $40n$ & $9$\\
+$49$ & $12n$ & bins with two items $268$ & $2$ & $6n$ & $2$\\
+$107$ & $120n$ & bins with one item $319$ & $2$ & $60n$ & $103$\\
+$160$ & $120n$ & bins with one item $319$ & $1$ & $120n$ & $157$\\
+$268$ & $180n$ & new bins & $2$ & $90n$ & $100$\\
+$319$ & $180n$ & new bins & $1$ & $180n$ & $317$\\
+$369$ & $120n$ & new bins & $1$ & $120n$ & $267$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The algorithm $\FF_2$ on the list of Section~\ref{sec:two}: first copy (above) and second copy (below).}
+\label{tab:two}
+\end{table}
+
+\emph{The first copy.} The sizes increase along the list. The items of one size fill new bins as in the upper part of the table,
+and the room that is left in these bins is smaller than their size, hence smaller than all sizes that follow. So no item goes
+into a bin with items of another size. Altogether $469n$ bins are opened.
+
+\emph{The second copy.} The bins with twelve items $49$ have room $48$ and stay as they are. The items $49$ of the second copy go
+first into the bins with items $107$, then into those with items $160$, and the last $12n$ of them into bins with items $268$. The
+numbers per bin are right because $2\cdot49\le100<101<3\cdot49\le156<4\cdot49$. After this no bin with items of the sizes up to $268$
+has more room than $100$. So the items $107$ go into the first $60n$ bins with an item $319$, two into each since
+$2\cdot107\le317<3\cdot107$, and leave room $103$. The items $160$ go into the other $120n$ bins with an item $319$, one into each
+since $2\cdot160>317$, and leave room $157$. Now the bins with an item $369$ have the most room, namely $267$, and the items $268$
+do not fit. They open new bins, two in each. The items $319$ and $369$ need new bins as well, one for each item, because no bin
+has more room than $317$. These are $90n+180n+120n=390n$ new bins.
+
+In the second copy no item goes into a bin that contains items of its own size from the first copy. So the condition on two copies
+of the same item never matters here. We get $\FF_2(D_2)=469n+390n=859n$, which proves part (a).
+
+\section{Any number of copies}\label{sec:all}
+
+We prove part (b). Let $N=3\cdot2^h$ and $S=4N$. We use the sizes
+\[
+  x_i=N+2^i,\qquad y_i=2N-2^i\quad(0\le i\le h),\qquad z=2N+1 .
+\]
+The smallest one is $x_0=N+1$. The list $D$ has four parts, in this order: (1) $N$ items $x_0$; (2) $N$ times the pair $y_0,x_0$;
+(3) for $i=1,\dots,h$, one after the other, $N/2^{i-1}$ times the pair $y_i,x_i$; (4) $N$ items $z$. For $h=0$ this is
+$D=(4,4,4,5,4,5,4,5,4,7,7,7)$ with $S=12$. The idea is that $\FF_k$ fills the bins only to about three quarters. The items $x_0$ in
+part (1) close the bins that contain an item $z$ from the copy before, so that the items $y_i$ cannot use them.
+
+\emph{The optimum.} The following bins are full:
+\[
+  y_0+z=4N,\qquad x_{i-1}+x_{i-1}+y_i=4N\quad(1\le i\le h),\qquad x_h+x_h+x_h=3N+3\cdot2^h=4N .
+\]
+The size $x_0$ occurs $2N$ times in $D$, and for $i\ge1$ the sizes $x_i$ and $y_i$ occur $N/2^{i-1}$ times. So $x_{i-1}$ occurs
+twice as often as $y_i$, and $x_h$ occurs six times. Hence $D$ can be packed into $N$ bins of the first kind, $N/2^{i-1}$ bins of
+the second kind for every $i$, which are $2N-6$ together, and two bins of the third kind. These are $3N-4$ full bins. So $k$ copies
+of this packing are optimal, and $\OPT(D_k)=(3N-4)k$.
+
+\emph{The algorithm.} We call a bin \emph{closed} if its room is less than $x_0$. No item goes into a closed bin. We show by
+induction that after $j$ copies of $D$ there are $(4N-6)j+N/3$ bins, that $N$ of them contain one item $z$ and nothing else, and
+that all others are closed.
+
+Let $j=1$. Three items $x_0$ fit into a bin and four do not, because $3(N+1)\le4N<4(N+1)$. So part (1) fills $N/3$ bins with
+three items each. They have room $N-3$ and are closed. Consider a pair $y_i,x_i$ in part (2) or (3), and suppose that all bins
+are closed when it comes. Then $y_i$ opens a new bin, and $x_i$ goes into the same bin. Since $y_i+x_i=3N$, the room in this bin
+is now $N$, so it is closed. Thus every pair adds one closed bin, and there are $N+(2N-6)=3N-6$ pairs. Finally, every item $z$
+opens a new bin, since two of them do not fit together. Altogether we have $N/3+(3N-6)+N$ bins.
+
+Now let the claim be true for some $j$. The $N$ items $x_0$ in part (1) of the next copy go into the $N$ bins with one item $z$,
+one into each, because the room that is left there is $4N-(2N+1)-(N+1)=N-2$. After this all bins are closed. As before, the pairs
+add $3N-6$ closed bins and the items $z$ open $N$ new bins. These are $4N-6$ more bins. No item meets its own copy: the items
+$x_0$ of part (1) join an item $z$, and all other items go into bins that were opened during the same copy of $D$. This proves the
+claim, and with it part (b).
+
+\section{Short lists}\label{sec:short}
+
+Figure~\ref{fig:seven} shows a list with seven items for which $\FF_2$ uses seven bins while five are enough. The second copies of
+the items $4$, $5$ and $6$ would fit into the first bin, but it contains their first copies.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.95cm,y=0.105cm,font=\small]
+  \foreach \bx/\lo/\hi/\sz/\col in {
+    0/0/4/4/white, 0/4/9/5/white, 0/9/15/6/white,
+    1/0/7/7/white, 1/7/15/8/white, 1/15/19/4/gray!35,
+    2/0/12/12/white, 2/12/17/5/gray!35,
+    3/0/10/10/white, 3/10/16/6/gray!35,
+    4/0/7/7/gray!35, 4/7/15/8/gray!35,
+    5/0/12/12/gray!35,
+    6/0/10/10/gray!35,
+    8/0/12/12/white, 8/12/17/5/white, 8/17/21/4/white,
+    9/0/10/10/white, 9/10/17/7/white, 9/17/21/4/gray!35,
+    10/0/8/8/white, 10/8/15/7/gray!35, 10/15/21/6/white,
+    11/0/10/10/gray!35, 11/10/16/6/gray!35, 11/16/21/5/gray!35,
+    12/0/12/12/gray!35, 12/12/20/8/gray!35}
+  {
+    \draw[fill=\col] (\bx,\lo) rectangle ({\bx+0.8},\hi);
+    \node at ({\bx+0.4},{(\lo+\hi)/2}) {$\sz$};
+  }
+  \foreach \bx in {0,1,2,3,4,5,6,8,9,10,11,12}
+    \draw[thick] (\bx,0) rectangle ({\bx+0.8},21);
+  \node at (3.4,-2.9) {the seven bins of $\FF_2$};
+  \node at (10.4,-2.9) {a packing with five bins};
+\end{tikzpicture}
+\caption{The list $D=(4,5,6,7,8,12,10)$ with $S=21$ and $k=2$. The bins of $\FF_2$ are shown in the order in which they are
+opened. First copies are white, second copies are gray. Four bins are not enough, since the sizes in $D_2$ add up to $104$.}
+\label{fig:seven}
+\end{figure}
+
+\begin{proposition}\label{prop:six}
+If $D$ has at most six items, then $\FF_2(D_2)\le\frac43\,\OPT(D_2)$. So seven is the least number of items for which
+$\FF_2(D_2)/\OPT(D_2)$ can be larger than $1.375$.
+\end{proposition}
+
+This is the result of a computation. The numbers $\FF_2(D_2)$ and $\OPT(D_2)$ depend only on the order of the items in $D$ and on
+the family of all sets of items that fit into one bin. Number the items by size, from small to large. Then the family contains with
+every set also the sets that arise if an item is left out, or replaced by an item with a smaller number. Moreover, if the sets
+$A_1,A_2$ fit into a bin and the sets $B_1,B_2$ do not, it cannot happen that $A_1$ and $A_2$ together contain every item as often as
+$B_1$ and $B_2$ together, because the total size is at most $2S$ for the first two and larger than $2S$ for the others. For six items there are $994$ families with
+these properties that contain all sets with one item. For each of them and each of the $720$ orders a program computes both numbers,
+and the largest ratio is $4/3$. Shorter lists are treated in the same way.
+
+The ratio can also be larger than $1.375$ if $D$ itself can be packed into full bins, as in the simulations in \cite{BRS}. For $S=40$ and
+$D=(17,5,9,20,12,10,19,20,21,21,23,23)$ we have $\OPT(D_2)=10$ and $\FF_2(D_2)=14$.
+
+\section{Open questions and programs}
+
+What is $R_2$? We only know that it lies between $859/600$ and $8/5$. Is $\FF_k(D_k)\le1.375\,\OPT(D_k)$ for every list and every
+$k\ge3$? This part of the conjecture is open, and for $k=3$ the bound $37/27$ is only a little smaller than $1.375$. Does $R_k$ tend
+to $4/3$ when $k$ tends to infinity?
+
+Two Python programs without common code accompany this note. Both run the algorithm on the lists of Theorem~\ref{thm:main}, the program
+\file{verify.py} item by item for $n\le2$ and for $h\le4$, $k\le5$, and \file{second\_check.py} with groups of equal bins for $n$ up to
+$10^{12}$ and for $h\le24$, $k\le20$. Both make the search for Proposition~\ref{prop:six}, the first one with the sets that come from
+integer sizes up to $9$, which gives the same $994$ families. The proof of Theorem~\ref{thm:main} does not use the programs.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{BRS}
+D. K. Baghel, A. Ravsky, and E. Segal-Halevi, $k$-times bin packing and its application to fair electricity distribution, in:
+\emph{Algorithmic Game Theory (SAGT 2024)}, Lecture Notes in Comput. Sci. 15156, Springer, Cham, 2024, 483-500. Section numbers
+refer to the full version, \href{https://arxiv.org/abs/2311.16742v3}{arXiv:2311.16742v3}.
+
+\bibitem{BRS26}
+D. K. Baghel, A. Ravsky, and E. Segal-Halevi, Time and supply fairness in electricity distribution using $k$-times bin packing,
+preprint, May 2026. \href{https://arxiv.org/abs/2605.12812v1}{arXiv:2605.12812v1}.
+
+\bibitem{DS}
+G. D\'osa and J. Sgall, First Fit bin packing: a tight analysis, in: \emph{30th International Symposium on Theoretical Aspects of
+Computer Science (STACS 2013)}, LIPIcs 20, 2013, 538-549.
+\href{https://doi.org/10.4230/LIPIcs.STACS.2013.538}{doi:10.4230/LIPIcs.STACS.2013.538}.
+
+\bibitem{Wu}
+K. Wu, First Fit run twice can use 7/5 of the optimal number of bins, web page, 10 December 2026,
+\url{https://kenwu.is-a.dev/lab/first-fit-twice-ratio/}. Source: \file{site/entries/first-fit-twice-ratio.md} in
+\url{https://github.com/KenWuqianghao/kenwu-lab}. Read on 24 December 2026.
+
+\end{thebibliography}
+
+\end{document}

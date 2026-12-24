@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "A lower bound for first fit applied to k copies of a list"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  In k-times bin packing every item of a list has to be packed into k different bins. Baghel, Ravsky and
+  Segal-Halevi conjectured that first fit, applied to k > 1 copies of the list, never needs more than 1.375 times
+  the least number of bins. Ken Wu refuted this for k = 2 on 10 December 2026. This repository has a note with
+  larger lower bounds, 859/600 for k = 2 and 4/3 + 1/(9k) for every k, and two programs that check them. Not peer
+  reviewed. The programs are under the MIT License. The note and the text are under the Creative Commons
+  Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - bin packing
+  - first fit
+  - approximation ratio
+  - k-times bin packing
