@@ -8,6 +8,8 @@ bins if everything has to be packed k times [1]. They conjectured that for k > 1
 2026](https://kenwu.is-a.dev/lab/first-fit-twice-ratio/) [3]. The note in this repository,
 [paper.tex](paper.tex), does not claim the refutation. It proves larger lower bounds, for k = 2 and for every k.
 
+The paper is on Hexagon: [hexagon:2612.10715](https://hexagonmath.org/2612.10715).
+
 ## The problem
 
 There is a list of items with sizes, and there are bins that all have the same capacity. Every item has to be
