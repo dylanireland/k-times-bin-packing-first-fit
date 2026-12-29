@@ -71,8 +71,8 @@ with at most six items for k = 2.
     python3 second_check.py
 
 This program shares no code with the first one. It follows groups of equal bins, as the proofs do, for lists
-with up to 9 * 10^14 items, and makes the search for six items in another way. Both programs run on GitHub after
-every change. The short lists are in lists.json, where the items are numbered from 1.
+with up to 9 * 10^14 items, and makes the search for six items in another way.
+The short lists are in lists.json, where the items are numbered from 1.
 
 The proofs of the bounds do not use the programs. That seven is the least number of items is a result of the
 search.
