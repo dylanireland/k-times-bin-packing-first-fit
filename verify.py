@@ -2,7 +2,7 @@
 # Python 3.8 or later, no packages. The last line is CONFIRMED, or the program stops with an error.
 #
 #   1. the short lists in lists.json: first fit, the packing given there, and the bound by the total size
-#   2. the lists of Section 2 (two copies), with the kinds of bins in Tables 2 and 3
+#   2. the lists of Section 2 (two copies), with the kinds of bins in Table 1
 #   3. the lists of Section 3 (k copies)
 #   4. a complete search: for k = 2 and at most six items the ratio is never larger than 4/3
 import json

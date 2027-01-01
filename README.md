@@ -85,6 +85,9 @@ search.
   computation a family of long lists with the ratio 79/56 = 1.4107.
 - For k = 1 the rule is the usual first fit algorithm. Its ratio is exactly 1.7 by a theorem of Dósa and Sgall [4].
 
+After this note was published, ProgramComputer [5] gave another family for k = 2, on 29 December 2026. It has five
+sizes and the capacity 83. First fit needs 34r bins instead of 24r for every r, so the ratio is 17/12 = 1.4167.
+
 How the work was made is stated in the Acknowledgments of the note.
 
 1. D. K. Baghel, A. Ravsky and E. Segal-Halevi, [k-times bin packing and its application to fair electricity
@@ -96,6 +99,9 @@ How the work was made is stated in the Acknowledgments of the note.
    bins](https://kenwu.is-a.dev/lab/first-fit-twice-ratio/), web page, 10 December 2026.
 4. G. Dósa and J. Sgall, [First Fit bin packing: a tight
    analysis](https://doi.org/10.4230/LIPIcs.STACS.2013.538), STACS 2013, LIPIcs 20, 538-549.
+5. ProgramComputer, [First Fit on repeated lists can use 17 bins for every 12 optimal
+   bins](https://github.com/ProgramComputer/open-math-research/tree/main/topics/first-fit-copies), GitHub repository,
+   29 December 2026.
 
 ## License and citation
 
